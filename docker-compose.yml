@@ -1,0 +1,17 @@
+services:
+  discord-rpc:
+    build: .
+    restart: unless-stopped
+    shm_size: 1gb
+    env_file: .env
+    ports:
+      - "127.0.0.1:5900:5900"   # VNC, localhost only; reach it via SSH tunnel
+    volumes:
+      - discord-config:/root/.config/discord
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  discord-config:
